@@ -1,7 +1,7 @@
 Summary:	Cloud image management utilities
 Name:		cloud-utils
 Version:	0.27
-Release:	10%{?dist}
+Release:	20%{?dist}
 License:	GPLv3
 Group:		System Environment/Base
 URL:		https://launchpad.net/cloud-utils/trunk/0.27/+download/cloud-utils-0.27.tar.gz
@@ -120,6 +120,9 @@ cp man/growpart.* $RPM_BUILD_ROOT/%{_mandir}/man1/
 
 
 %changelog
+* Wed Sep 10 2014 Karanbir Singh <kbsingh@centos.org> - 0.27-20.el7.centos
+- bump release to prevent flapping with EPEL content
+
 * Fri Nov 22 2013 Juerg Haefliger <juergh@gmail.com> - 0.27-10
 - [966574] growpart spits out a non-fatal error
 

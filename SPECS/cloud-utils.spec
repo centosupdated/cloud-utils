@@ -1,11 +1,12 @@
 Summary:	Cloud image management utilities
 Name:		cloud-utils
-Version:	0.31
-Release:	10%{?dist}
+Version:	0.33
+Release:	1%{?dist}
 License:	GPLv3
-URL:		https://launchpad.net/cloud-utils/
+URL:		https://github.com/canonical/cloud-utils/
 
-Source0:	https://launchpad.net/%{name}/trunk/0.31/+download/%{name}-%{version}.tar.gz
+Source0:	cloud-utils-0.33.tar.gz
+
 
 # Don't build the cloud-utils main package on EPEL architectures that don't
 # have qemu-img. Which means we need to make it a no-noarch package for EPEL
@@ -56,6 +57,7 @@ package to grow the root partition on first boot.
 
 %prep
 %setup -q
+
 
 %build
 
@@ -114,6 +116,10 @@ cp man/growpart.* $RPM_BUILD_ROOT/%{_mandir}/man1/
 
 
 %changelog
+* Wed Oct 19 2022 Camilla Conte <cconte@redhat.com> - 0.33-1
+- Rebase to 0.33
+  Resolves: bz#2133248
+  
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 0.31-10
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
